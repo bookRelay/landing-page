@@ -35,7 +35,7 @@
 <body>
   <main>
     <img src="/email/bookrelay-mark.png" alt="Bookrelay">
-    <p>Ti stiamo portando su Bookrelay… <a id="go" href="/?utm_source=qr&amp;utm_medium=stampa">Vai</a></p>
+    <p>Ti stiamo portando su Bookrelay… <a id="go" href="https://beta.bookrelay.it/register?utm_source=qr&amp;utm_medium=stampa">Vai</a></p>
   </main>
   <script>
     (function () {
@@ -43,8 +43,10 @@
       var params = new URLSearchParams(location.search);
       var c = (params.get('c') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60) || 'generale';
 
-      // Destinazione di oggi: la landing con la waitlist.
-      var DEST = '/?utm_source=qr&utm_medium=stampa&utm_campaign=' + encodeURIComponent(c);
+      // Destinazione di oggi (27/11/2026, chiesto da Ezio per i segnalibri):
+      // la registrazione della beta. Non /iscriviti, che conta la scansione da
+      // sé e la conterebbe due volte. La provenienza la salva captureAttribution.
+      var DEST = 'https://beta.bookrelay.it/register?utm_source=qr&utm_medium=stampa&utm_campaign=' + encodeURIComponent(c);
       document.getElementById('go').href = DEST;
 
       // sendBeacon parte anche se la pagina se ne va subito. Il corpo non
